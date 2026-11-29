@@ -169,11 +169,11 @@
   },
   "liberusoftware/module-genealogy-collaboration-api": {
     "path": "modules/genealogy-collaboration-api",
-    "reference": "db723bc864041befb67307faf83a6fad6f3b4fe6",
+    "reference": "7abc97ecd7872fd68e2e06db79fe98cf69961c09",
     "repository": "https://github.com/liberusoftware/module-genealogy-collaboration-api",
-    "source_signature": "3725f4eaf8917ead68f65dce215db38d8ee0e8d2f35dd300ed3fcc9f7632814b",
-    "source_tree": "5644699ab628feaac3d70e3743c68429d029a750",
-    "version": "1.1.0"
+    "source_signature": "9c760f8a7192e97b53313f7d8ff747176abb38e4f2470207ea436956dde61f22",
+    "source_tree": "746adbb8dbdf1becde9646bd9501c1533bbdb343",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-collaboration-filament": {
     "path": "modules/genealogy-collaboration-filament",
@@ -185,11 +185,11 @@
   },
   "liberusoftware/module-genealogy-collaboration-livewire": {
     "path": "modules/genealogy-collaboration-livewire",
-    "reference": "4ad1b77d1bb0e678651502091e4da6a3051ae227",
+    "reference": "9c08fa9971d529fb297f2d339b96877d2f2e9f1e",
     "repository": "https://github.com/liberusoftware/module-genealogy-collaboration-livewire",
-    "source_signature": "0a19164163c555dcc8b7ca35e702dcb375e7416b062b1f1a3e43515a8154b535",
-    "source_tree": "9eb130bc9a1202bcbe46fed6f7edbb07b6460d87",
-    "version": "1.1.0"
+    "source_signature": "35a86ad9f9425666ab1b0170253d93f922810b29847c3675edca2f55423081f5",
+    "source_tree": "ff9ba6ddf1e0ecc9746e8b36f56e28ad69cee0dc",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-core": {
     "path": "modules/genealogy-core",
@@ -217,11 +217,11 @@
   },
   "liberusoftware/module-genealogy-core-livewire": {
     "path": "modules/genealogy-core-livewire",
-    "reference": "263ead2877fbbe5ef5c73b7806ea2497a16e9232",
+    "reference": "205f73c44005502056a19463b6d60c03e77ff198",
     "repository": "https://github.com/liberusoftware/module-genealogy-core-livewire",
-    "source_signature": "f1cd0a4dfc059e6060e8133d90904ee451a8a27830d89157d8a561d8a1c2c6f6",
-    "source_tree": "269e7ea3d5d521f40cbe4b03070a4e099e85b0e9",
-    "version": "1.1.0"
+    "source_signature": "64875cf2f354e40b592f9870c3f7d1bf5f31990ad3785bb5baf12ced52426f65",
+    "source_tree": "31b577944803d0ca512ceba12b9eab0cf57f10dc",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-discovery": {
     "path": "modules/genealogy-discovery",
@@ -281,11 +281,11 @@
   },
   "liberusoftware/module-genealogy-dna-livewire": {
     "path": "modules/genealogy-dna-livewire",
-    "reference": "3759deb7a1d380ad5cc546954cf36270fe8d32d0",
+    "reference": "ea2ab927175e8c9983ef4a3aef56e3a11669546d",
     "repository": "https://github.com/liberusoftware/module-genealogy-dna-livewire",
-    "source_signature": "64f9886b39475bddbe239e239144a9821c355184478046603ede0633905d8b8c",
-    "source_tree": "70ef4c5ec7880656ed369ade4162b2acfdb4acf9",
-    "version": "1.1.0"
+    "source_signature": "06e21fb574d6c1f4220f5a75615c699ab5a4e245ccc80b5694a5e072b9f73c8b",
+    "source_tree": "3f6e5121d43c473a4077d3f1f4b6bdad6a0280d0",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-evidence": {
     "path": "modules/genealogy-evidence",
@@ -313,11 +313,11 @@
   },
   "liberusoftware/module-genealogy-evidence-livewire": {
     "path": "modules/genealogy-evidence-livewire",
-    "reference": "c254b0222918f4cb9a004d432c1fc4941d084482",
+    "reference": "7694c6443c5c09ec90be4785b100b532b7980581",
     "repository": "https://github.com/liberusoftware/module-genealogy-evidence-livewire",
-    "source_signature": "0eb8f1890c53ca7728203846442c30373acfb58452eba91cf80f97d5b0803ca8",
-    "source_tree": "aade52a8ae863c7de27fba7f6793ce7960f5933f",
-    "version": "1.1.0"
+    "source_signature": "e81c72d131f67bc558a68b1be263143cc5078f84dd9a6d90bc04b269450bb485",
+    "source_tree": "ea52786b5eb390734edf2721984df5a35d6a00cc",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-gamification": {
     "path": "modules/genealogy-gamification",
@@ -417,11 +417,11 @@
   },
   "liberusoftware/module-genealogy-people-livewire": {
     "path": "modules/genealogy-people-livewire",
-    "reference": "f77843b93bf978c4192912fe51a1bb061177c21d",
+    "reference": "ce82c38fb7543c269a5d42ef5bb19130290b6c3c",
     "repository": "https://github.com/liberusoftware/module-genealogy-people-livewire",
-    "source_signature": "b7b11d6d8461376e0701e16e69968b4203bcba5164ec038d1d48785ba032f140",
-    "source_tree": "154589e6dd6d5538778635d0dc6f19c7b61f1c78",
-    "version": "1.1.0"
+    "source_signature": "8cd372811c1412405357cfc88e6dbbbcab7ccf7841a653936f10ba64c53703dd",
+    "source_tree": "7dded201f8dc5d9e586ad86d94a0e706ea5845e2",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-places": {
     "path": "modules/genealogy-places",
@@ -529,11 +529,11 @@
   },
   "liberusoftware/module-genealogy-research-api": {
     "path": "modules/genealogy-research-api",
-    "reference": "200d46bc2f89004126edc671088ab845eaf9f22c",
+    "reference": "8dcf73538cc37db9ba47ea4b120db5005c509915",
     "repository": "https://github.com/liberusoftware/module-genealogy-research-api",
-    "source_signature": "42623cf1ff69ea8f7c3a5720579a22da803e3b4cfd36beb541b74ae4ea7a191b",
-    "source_tree": "beb1c71fbc5ff78deaf4f9c50f5ed85d18ff7ec0",
-    "version": "1.1.0"
+    "source_signature": "497b8dee63be851e0ea4db9ed3031a20e10d38c15dd610a2bf2c8e9d903c42c2",
+    "source_tree": "ea788a823887ff58e8d47a404ce9105fdcb0be79",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-research-filament": {
     "path": "modules/genealogy-research-filament",
@@ -561,11 +561,11 @@
   },
   "liberusoftware/module-genealogy-timeline-api": {
     "path": "modules/genealogy-timeline-api",
-    "reference": "2c3f154e931996b07ee0ea9291e67fa31345885f",
+    "reference": "346c288f7d3fd7bf6a922654f8e4332a0dc14605",
     "repository": "https://github.com/liberusoftware/module-genealogy-timeline-api",
-    "source_signature": "446a79e3bff2a170be8b2bdc9aebe82b9e792634d90fe681abee524b16638e57",
-    "source_tree": "ec7ccb5d80582c6b1e21d18639c5461301fd5c05",
-    "version": "1.1.0"
+    "source_signature": "81dcef2c5cb7b7623adb6fc3be8c40c2557cc352a2311983355fb65a5bacfdc4",
+    "source_tree": "66eca8c0d97674bb9c0fe00bc96f542cd8c39192",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-timeline-filament": {
     "path": "modules/genealogy-timeline-filament",
@@ -593,11 +593,11 @@
   },
   "liberusoftware/module-genealogy-tree-viewer-api": {
     "path": "modules/genealogy-tree-viewer-api",
-    "reference": "27154c648ba7a3bcba9ff899c889739c7bc28a34",
+    "reference": "580a2d601b8636ad831589c9412c105f33dd00d3",
     "repository": "https://github.com/liberusoftware/module-genealogy-tree-viewer-api",
-    "source_signature": "33e3caf6545980b3330431ceb2e27792e345f9ae0107df52182e8b75e50ab99d",
-    "source_tree": "32a7f09ebe57d3f0873b74e76c1350b3ccd98823",
-    "version": "1.1.0"
+    "source_signature": "61206137e945167d670d2bf12a4aa6039dfa7101c0be029129344ff654b3e7ea",
+    "source_tree": "ab78854b0b4fb5feeadf8924cd51389aacdbbb2f",
+    "version": "1.2.0"
   },
   "liberusoftware/module-genealogy-tree-viewer-filament": {
     "path": "modules/genealogy-tree-viewer-filament",
@@ -609,11 +609,11 @@
   },
   "liberusoftware/module-genealogy-tree-viewer-livewire": {
     "path": "modules/genealogy-tree-viewer-livewire",
-    "reference": "c0ada56bbebb3f8e811707120d90e1ce23b22f9a",
+    "reference": "4a28dac57919f956be6f765b0b2799825137a630",
     "repository": "https://github.com/liberusoftware/module-genealogy-tree-viewer-livewire",
-    "source_signature": "16c59a541cc808f68738152b532eb592e6ba6a44c8f636c318a39373475aebbb",
-    "source_tree": "f6bc79c658e3444e73813e511afea625cc6f687c",
-    "version": "1.3.0"
+    "source_signature": "618296d4b6816a2dd35619d4b56f7e5255b4c8bbc233defdec9197929d3e0d31",
+    "source_tree": "673925786189973ddeaf5bcda367a427edadbb69",
+    "version": "1.3.1"
   },
   "liberusoftware/module-liberu-business-workflow-reconciliation": {
     "path": "modules/liberu-business-workflow-reconciliation",
@@ -625,11 +625,11 @@
   },
   "liberusoftware/module-liberu-business-workflow-reconciliation-api": {
     "path": "modules/liberu-business-workflow-reconciliation-api",
-    "reference": "4215bfac623c60af40278db36afd4bf001e2324f",
+    "reference": "bfe78e27227c6a253546a9b63e5039494ad06279",
     "repository": "https://github.com/liberusoftware/module-liberu-business-workflow-reconciliation-api",
-    "source_signature": "85f025a526007f96d02d473e8ea9ac042cbccdb655bde6320be7aae3ab0bcc22",
-    "source_tree": "9fd69b2949940b9f8f9acf518558f87acce70b71",
-    "version": "1.4.0"
+    "source_signature": "2bda6adc04b404013d080c226a9db55118cecbfbc5193b88f32bd629198f2b8b",
+    "source_tree": "b329cb88ccd028861b3dd1cd8c8527712f06ef6c",
+    "version": "1.4.2"
   },
   "liberusoftware/module-liberu-business-workflow-reconciliation-filament": {
     "path": "modules/liberu-business-workflow-reconciliation-filament",
@@ -657,11 +657,11 @@
   },
   "liberusoftware/module-liberu-executive-insights-api": {
     "path": "modules/liberu-executive-insights-api",
-    "reference": "2c49b1060d74eb5e755ec9f21fa69675aaac7bc2",
+    "reference": "3ee796ed64aec34d68e55e31e5efa8f86ef2f5d8",
     "repository": "https://github.com/liberusoftware/module-liberu-executive-insights-api",
-    "source_signature": "203245fbeb196cb60184ffc7bb7a37659bc228b9cd76d55297b841d81ee235e2",
-    "source_tree": "75ebb7cee862754d644e1d8de02f2bcba8c676e6",
-    "version": "1.4.0"
+    "source_signature": "a67afac9a2397ce96f3b391bb48ed84dad8d26d9cfaaf0fd30abc065de24061c",
+    "source_tree": "ef4a4dc4507656492d1d4696420d18605f59ea62",
+    "version": "1.4.2"
   },
   "liberusoftware/module-liberu-executive-insights-filament": {
     "path": "modules/liberu-executive-insights-filament",
@@ -689,11 +689,11 @@
   },
   "liberusoftware/module-liberu-platform-orchestration-api": {
     "path": "modules/liberu-platform-orchestration-api",
-    "reference": "467097a138ff465be4c7423f2c1075ccfcd2daba",
+    "reference": "59e7078b45ce146e8f165dc05fce3da3603c4302",
     "repository": "https://github.com/liberusoftware/module-liberu-platform-orchestration-api",
-    "source_signature": "060ac66307294f87e87952726f273f1b1fbb761b30a2fe1bfc81d9a645516015",
-    "source_tree": "2e1d1c7d761b5f6a62f46cac3230e54702514f7c",
-    "version": "1.3.0"
+    "source_signature": "6dadad377fea9a9c94285d40caab871542e210860a4347067b46b91240f72f55",
+    "source_tree": "4ccabeb59404661648eac6a5223b5ff478b99e90",
+    "version": "1.3.2"
   },
   "liberusoftware/module-liberu-platform-orchestration-filament": {
     "path": "modules/liberu-platform-orchestration-filament",
@@ -721,11 +721,11 @@
   },
   "liberusoftware/module-liberu-revenue-and-care-orchestration-api": {
     "path": "modules/liberu-revenue-and-care-orchestration-api",
-    "reference": "1e9fcb4763f90fba88621ca72f0a71cf1a7acfd4",
+    "reference": "a082a5d1f8cebee7fa386fd8af5c49a6e00b9a63",
     "repository": "https://github.com/liberusoftware/module-liberu-revenue-and-care-orchestration-api",
-    "source_signature": "c9668e8c3e0ecad69955fa12cd7707d7c4123eb93093ccbb7a84ac4f9513ec4f",
-    "source_tree": "5621d50f55ec1174f08a464800037135de3bf094",
-    "version": "1.2.0"
+    "source_signature": "c17f81da0b27ce04d6764cf50783e5ae952bdfd9e3745c02fdd86f7416896f5f",
+    "source_tree": "c7b9aa5a10913ac505f62879534b989e550c088f",
+    "version": "1.2.2"
   },
   "liberusoftware/module-liberu-revenue-and-care-orchestration-filament": {
     "path": "modules/liberu-revenue-and-care-orchestration-filament",
