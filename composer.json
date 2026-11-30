@@ -42,7 +42,7 @@
         "liberusoftware/identity-core-filament": "^1.0",
         "liberusoftware/identity-socialstream": "^1.0",
         "liberusoftware/import-export": "^1.0",
-        "liberusoftware/integrations": "~1.8.2",
+        "liberusoftware/integrations": "~1.14.0",
         "liberusoftware/jetstream-bridge": "^1.0",
         "liberusoftware/localization-contracts": "^1.0",
         "liberusoftware/localization-core": "^1.0",
