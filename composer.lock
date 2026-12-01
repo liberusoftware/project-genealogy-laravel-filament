@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6f8350b2036879f8c941febc124f84a0",
+    "content-hash": "1278daf27fa4c133930dae7b382c2c87",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5057,16 +5057,16 @@
         },
         {
             "name": "league/csv",
-            "version": "9.30.0",
+            "version": "9.30.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/csv.git",
-                "reference": "710d3c7db4a50691951b0465a10c552e08a56c07"
+                "reference": "1f06e189bb56e5b5ab86b52b5d484ade97b64797"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/csv/zipball/710d3c7db4a50691951b0465a10c552e08a56c07",
-                "reference": "710d3c7db4a50691951b0465a10c552e08a56c07",
+                "url": "https://api.github.com/repos/thephpleague/csv/zipball/1f06e189bb56e5b5ab86b52b5d484ade97b64797",
+                "reference": "1f06e189bb56e5b5ab86b52b5d484ade97b64797",
                 "shasum": ""
             },
             "require": {
@@ -5148,7 +5148,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T06:50:41+00:00"
+            "time": "2026-11-30T21:07:12+00:00"
         },
         {
             "name": "league/flysystem",
@@ -6458,27 +6458,27 @@
         },
         {
             "name": "liberusoftware/integrations",
-            "version": "1.8.4",
+            "version": "1.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-integrations.git",
-                "reference": "35e80b1eee5452a6c98b772ecf5580d10402e2d0"
+                "reference": "7ea54c002c0e2f957b38d6907fee3ac7b4ad1fef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-integrations/zipball/35e80b1eee5452a6c98b772ecf5580d10402e2d0",
-                "reference": "35e80b1eee5452a6c98b772ecf5580d10402e2d0",
+                "url": "https://api.github.com/repos/liberusoftware/module-integrations/zipball/7ea54c002c0e2f957b38d6907fee3ac7b4ad1fef",
+                "reference": "7ea54c002c0e2f957b38d6907fee3ac7b4ad1fef",
                 "shasum": ""
             },
             "require": {
                 "illuminate/database": "^13.38.0",
                 "illuminate/support": "^13.38.0",
                 "liberusoftware/module-manager": "^1.0",
+                "liberusoftware/organizations-teams": "^1.0",
                 "php": "^8.5"
             },
             "require-dev": {
                 "liberusoftware/package-testbench": "^1.5",
-                "mailchimp/marketing": "^3.0",
                 "pestphp/pest": "^5.3.3"
             },
             "type": "liberu-module",
@@ -6499,9 +6499,9 @@
             "description": "Provider adapter registry and protected connection lifecycle.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-integrations/issues",
-                "source": "https://github.com/liberusoftware/module-integrations/tree/v1.8.4"
+                "source": "https://github.com/liberusoftware/module-integrations/tree/v1.15.0"
             },
-            "time": "2026-11-14T21:35:16+00:00"
+            "time": "2026-11-28T02:49:21+00:00"
         },
         {
             "name": "liberusoftware/jetstream-bridge",
@@ -15044,16 +15044,16 @@
         },
         {
             "name": "spatie/laravel-activitylog",
-            "version": "5.1.5",
+            "version": "5.1.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-activitylog.git",
-                "reference": "aaeec9fe386fb51a98413e7757bcd9b0630d0638"
+                "reference": "9621997a5b1914c0b05ac4ebaf18b63cd99bb85e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-activitylog/zipball/aaeec9fe386fb51a98413e7757bcd9b0630d0638",
-                "reference": "aaeec9fe386fb51a98413e7757bcd9b0630d0638",
+                "url": "https://api.github.com/repos/spatie/laravel-activitylog/zipball/9621997a5b1914c0b05ac4ebaf18b63cd99bb85e",
+                "reference": "9621997a5b1914c0b05ac4ebaf18b63cd99bb85e",
                 "shasum": ""
             },
             "require": {
@@ -15121,7 +15121,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-activitylog/issues",
-                "source": "https://github.com/spatie/laravel-activitylog/tree/5.1.5"
+                "source": "https://github.com/spatie/laravel-activitylog/tree/5.1.6"
             },
             "funding": [
                 {
@@ -15133,7 +15133,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-13T09:33:51+00:00"
+            "time": "2026-11-30T14:46:44+00:00"
         },
         {
             "name": "spatie/laravel-backup",
@@ -15376,16 +15376,16 @@
         },
         {
             "name": "spatie/laravel-permission",
-            "version": "8.5.1",
+            "version": "8.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-permission.git",
-                "reference": "088c3c643c11f0fc1f711e0e05ee9682560bd562"
+                "reference": "1e905c16f0ef7f1c73f416f77165526a476d139c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-permission/zipball/088c3c643c11f0fc1f711e0e05ee9682560bd562",
-                "reference": "088c3c643c11f0fc1f711e0e05ee9682560bd562",
+                "url": "https://api.github.com/repos/spatie/laravel-permission/zipball/1e905c16f0ef7f1c73f416f77165526a476d139c",
+                "reference": "1e905c16f0ef7f1c73f416f77165526a476d139c",
                 "shasum": ""
             },
             "require": {
@@ -15452,7 +15452,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-permission/issues",
-                "source": "https://github.com/spatie/laravel-permission/tree/8.5.1"
+                "source": "https://github.com/spatie/laravel-permission/tree/8.5.2"
             },
             "funding": [
                 {
@@ -15460,7 +15460,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T14:02:58+00:00"
+            "time": "2026-11-30T11:50:46+00:00"
         },
         {
             "name": "spatie/laravel-settings",
