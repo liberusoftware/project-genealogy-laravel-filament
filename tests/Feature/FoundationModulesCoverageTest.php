@@ -308,6 +308,7 @@ it('manages custom team roles via RoleConfigurationService and evaluates RolePol
             $table->id();
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('team_id')->nullable();
+            $table->string('event')->nullable();
             $table->string('event');
             $table->string('auditable_type')->nullable();
             $table->unsignedBigInteger('auditable_id')->nullable();

@@ -3,7 +3,6 @@
 use App\Models\User;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Gate;
 use Liberu\Foundation\Organizations\Models\Team;
 use Liberu\Foundation\OrganizationsFilament\Resources\TeamResource;
 use Liberu\Foundation\OrganizationsFilament\Resources\TeamResource\Pages\ListTeams;
@@ -25,7 +24,9 @@ it('renders the teams list for a super admin', function () {
     setPermissionsTeamId($team->id);
     $admin->assignRole(Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web', 'team_id' => $team->id]));
 
-    Gate::before(fn () => true);
+    setPermissionsTeamId($team->id);
+    $admin->assignRole(Role::findOrCreate('super_admin', 'web'));
+
     $this->actingAs($admin);
     Filament::setCurrentPanel(Filament::getPanel('admin'));
     Filament::setTenant($team);
