@@ -12,6 +12,7 @@ use App\Support\PanelNavigation;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Liberu\Foundation\ApiAccess\Support\TokenPolicy;
 use Liberu\Foundation\Files\Support\UploadPolicy;
@@ -154,7 +155,7 @@ it('exposes PanelNavigation groups and protects ConnectedAccount and TeamIntegra
 
     expect($account->enable_family_matching)->toBeTrue()
         ->and($account->cached_profile_data)->toBe(['handle' => 'owner'])
-        ->and($account->last_synced_at)->toBeInstanceOf(\Illuminate\Support\Carbon::class)
+        ->and($account->last_synced_at)->toBeInstanceOf(Carbon::class)
         ->and($account->toArray())->not->toHaveKeys(['token', 'secret', 'refresh_token']);
 
     $policy = new ConnectedAccountPolicy();

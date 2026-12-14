@@ -53,7 +53,7 @@ it('uploads media, searches library, links assets, runs fake face detection & tr
     ])->assertCreated()->assertJsonPath('data.role', 'primary');
 
     // Bind fake FaceRecognitionProvider & TranscriptionProvider
-    app()->instance(FaceRecognitionProvider::class, new class implements FaceRecognitionProvider
+    app()->instance(FaceRecognitionProvider::class, new class() implements FaceRecognitionProvider
     {
         public function isAvailable(): bool
         {
@@ -70,7 +70,7 @@ it('uploads media, searches library, links assets, runs fake face detection & tr
         }
     });
 
-    app()->instance(TranscriptionProvider::class, new class implements TranscriptionProvider
+    app()->instance(TranscriptionProvider::class, new class() implements TranscriptionProvider
     {
         public function isAvailable(): bool
         {
@@ -153,7 +153,7 @@ it('exercises discovery search, duplicate scanning, paths, external matcher rank
     ])->assertOk()->assertJsonPath('data.available', false);
 
     // Configured fake ExternalRecordProvider ranks closer match first
-    app()->instance(ExternalRecordProvider::class, new class implements ExternalRecordProvider
+    app()->instance(ExternalRecordProvider::class, new class() implements ExternalRecordProvider
     {
         public function key(): string
         {

@@ -21,7 +21,6 @@ use Liberu\Genealogy\Media\Livewire\MediaAssetUpload;
 use Liberu\Genealogy\Media\Livewire\MediaFaceReview;
 use Liberu\Genealogy\Media\Livewire\MediaLibraryBrowser;
 use Liberu\Genealogy\People\Actions\CreatePerson;
-use Liberu\Genealogy\People\Livewire\PersonDetails;
 use Liberu\Genealogy\People\Livewire\PersonSearch;
 use Liberu\Genealogy\Places\Livewire\PlaceEditor;
 use Liberu\Genealogy\Places\Livewire\PlaceList;
