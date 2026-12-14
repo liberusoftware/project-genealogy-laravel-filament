@@ -308,12 +308,13 @@ it('manages custom team roles via RoleConfigurationService and evaluates RolePol
             $table->id();
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('team_id')->nullable();
-            $table->string('action');
-            $table->string('description')->nullable();
+            $table->string('event');
             $table->string('auditable_type')->nullable();
             $table->unsignedBigInteger('auditable_id')->nullable();
-            $table->text('changes')->nullable();
+            $table->json('old_values')->nullable();
+            $table->json('new_values')->nullable();
             $table->string('ip_address')->nullable();
+            $table->string('user_agent')->nullable();
             $table->timestamps();
         });
     }
@@ -324,7 +325,7 @@ it('manages custom team roles via RoleConfigurationService and evaluates RolePol
         ->and((int) $role->team_id)->toBe((int) $team->id)
         ->and($role->hasPermissionTo('view_contact'))->toBeTrue();
     $this->assertDatabaseHas('audit_logs', [
-        'action' => 'team.role_configured',
+        'event' => 'team.role_configured',
         'team_id' => $team->id,
         'auditable_id' => $role->id,
     ]);

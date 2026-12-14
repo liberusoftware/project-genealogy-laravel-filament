@@ -8036,16 +8036,16 @@
         },
         {
             "name": "liberusoftware/module-genealogy-media-filament",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-genealogy-media-filament.git",
-                "reference": "a11c6a954b4dd935344ffd4606003b34c829c001"
+                "reference": "245256aa7ac8964875fb1bfb5a6ee11d4c7ac5e9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-genealogy-media-filament/zipball/a11c6a954b4dd935344ffd4606003b34c829c001",
-                "reference": "a11c6a954b4dd935344ffd4606003b34c829c001",
+                "url": "https://api.github.com/repos/liberusoftware/module-genealogy-media-filament/zipball/245256aa7ac8964875fb1bfb5a6ee11d4c7ac5e9",
+                "reference": "245256aa7ac8964875fb1bfb5a6ee11d4c7ac5e9",
                 "shasum": ""
             },
             "require": {
@@ -8076,9 +8076,9 @@
             "description": "Liberu genealogy-media-filament module.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-genealogy-media-filament/issues",
-                "source": "https://github.com/liberusoftware/module-genealogy-media-filament/tree/v1.1.1"
+                "source": "https://github.com/liberusoftware/module-genealogy-media-filament/tree/v1.1.2"
             },
-            "time": "2026-11-14T14:30:31+00:00"
+            "time": "2026-12-14T12:15:13+00:00"
         },
         {
             "name": "liberusoftware/module-genealogy-media-livewire",
@@ -8604,16 +8604,16 @@
         },
         {
             "name": "liberusoftware/module-genealogy-relationships-filament",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-genealogy-relationships-filament.git",
-                "reference": "517ddbedb506f1ea0e3f9925d525492595908d2d"
+                "reference": "3c5fb01c4da2e9250dd00314f47f843493dde306"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-genealogy-relationships-filament/zipball/517ddbedb506f1ea0e3f9925d525492595908d2d",
-                "reference": "517ddbedb506f1ea0e3f9925d525492595908d2d",
+                "url": "https://api.github.com/repos/liberusoftware/module-genealogy-relationships-filament/zipball/3c5fb01c4da2e9250dd00314f47f843493dde306",
+                "reference": "3c5fb01c4da2e9250dd00314f47f843493dde306",
                 "shasum": ""
             },
             "require": {
@@ -8644,9 +8644,9 @@
             "description": "Liberu genealogy-relationships-filament module.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-genealogy-relationships-filament/issues",
-                "source": "https://github.com/liberusoftware/module-genealogy-relationships-filament/tree/v1.1.1"
+                "source": "https://github.com/liberusoftware/module-genealogy-relationships-filament/tree/v1.1.2"
             },
-            "time": "2026-11-14T14:30:35+00:00"
+            "time": "2026-12-14T12:15:18+00:00"
         },
         {
             "name": "liberusoftware/module-genealogy-relationships-livewire",
@@ -9172,16 +9172,16 @@
         },
         {
             "name": "liberusoftware/module-genealogy-timeline-filament",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-genealogy-timeline-filament.git",
-                "reference": "ed4dfd14f4721ecd647642ddc965ef934bdada04"
+                "reference": "23e973161b6c00dc15c96318b97c34e8618c8e17"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-genealogy-timeline-filament/zipball/ed4dfd14f4721ecd647642ddc965ef934bdada04",
-                "reference": "ed4dfd14f4721ecd647642ddc965ef934bdada04",
+                "url": "https://api.github.com/repos/liberusoftware/module-genealogy-timeline-filament/zipball/23e973161b6c00dc15c96318b97c34e8618c8e17",
+                "reference": "23e973161b6c00dc15c96318b97c34e8618c8e17",
                 "shasum": ""
             },
             "require": {
@@ -9212,9 +9212,9 @@
             "description": "Liberu genealogy-timeline-filament module.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-genealogy-timeline-filament/issues",
-                "source": "https://github.com/liberusoftware/module-genealogy-timeline-filament/tree/v1.1.1"
+                "source": "https://github.com/liberusoftware/module-genealogy-timeline-filament/tree/v1.1.2"
             },
-            "time": "2026-11-14T14:30:37+00:00"
+            "time": "2026-12-14T12:15:24+00:00"
         },
         {
             "name": "liberusoftware/module-genealogy-timeline-livewire",
