@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6f8350b2036879f8c941febc124f84a0",
+    "content-hash": "1278daf27fa4c133930dae7b382c2c87",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -6472,27 +6472,27 @@
         },
         {
             "name": "liberusoftware/integrations",
-            "version": "1.8.4",
+            "version": "1.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-integrations.git",
-                "reference": "35e80b1eee5452a6c98b772ecf5580d10402e2d0"
+                "reference": "7ea54c002c0e2f957b38d6907fee3ac7b4ad1fef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-integrations/zipball/35e80b1eee5452a6c98b772ecf5580d10402e2d0",
-                "reference": "35e80b1eee5452a6c98b772ecf5580d10402e2d0",
+                "url": "https://api.github.com/repos/liberusoftware/module-integrations/zipball/7ea54c002c0e2f957b38d6907fee3ac7b4ad1fef",
+                "reference": "7ea54c002c0e2f957b38d6907fee3ac7b4ad1fef",
                 "shasum": ""
             },
             "require": {
                 "illuminate/database": "^13.38.0",
                 "illuminate/support": "^13.38.0",
                 "liberusoftware/module-manager": "^1.0",
+                "liberusoftware/organizations-teams": "^1.0",
                 "php": "^8.5"
             },
             "require-dev": {
                 "liberusoftware/package-testbench": "^1.5",
-                "mailchimp/marketing": "^3.0",
                 "pestphp/pest": "^5.3.3"
             },
             "type": "liberu-module",
@@ -6513,9 +6513,9 @@
             "description": "Provider adapter registry and protected connection lifecycle.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-integrations/issues",
-                "source": "https://github.com/liberusoftware/module-integrations/tree/v1.8.4"
+                "source": "https://github.com/liberusoftware/module-integrations/tree/v1.15.0"
             },
-            "time": "2026-11-14T21:35:16+00:00"
+            "time": "2026-11-28T02:49:21+00:00"
         },
         {
             "name": "liberusoftware/jetstream-bridge",
