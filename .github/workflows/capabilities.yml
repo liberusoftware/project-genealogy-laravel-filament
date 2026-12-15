@@ -25,7 +25,12 @@ jobs:
           php-version: '8.5'
           extensions: mbstring, bcmath, pdo, pdo_sqlite, sqlite3, dom, curl, intl, gd
       - run: cp .env.testing .env
-      - run: composer install --no-interaction --prefer-dist --optimize-autoloader
+      - run: composer install --no-interaction --prefer-dist --no-scripts
+      - name: Restore tracked module sources
+        run: |
+          git restore --source=HEAD --worktree -- modules themes
+          git clean -fd -- modules themes
+          composer dump-autoload --no-interaction --optimize
       - run: php artisan key:generate
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
