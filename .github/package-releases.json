@@ -121,11 +121,11 @@
   },
   "liberusoftware/integrations": {
     "path": "modules/integrations",
-    "reference": "b14f8b2e46df654ef23e3ec07f0e03062f998390",
+    "reference": "5bd39e562760c2fc22d6af358eef0e5bf09691a9",
     "repository": "https://github.com/liberusoftware/module-integrations",
-    "source_signature": "61644d242e75091b4ec6d8f12c3cf2b7c66020438fa51980d048c06e973a3f41",
-    "source_tree": "b8559612fa19790a7fccb7e1f396e5fc62ba5897",
-    "version": "1.5.3"
+    "source_signature": "32236bbf0a4444f8594ea6afda17226ab91bafcf19c344e0fba4db7f3e628066",
+    "source_tree": "0118a20212fca6396868207bb50eb3e9acf307cf",
+    "version": "1.15.1"
   },
   "liberusoftware/jetstream-bridge": {
     "path": "modules/jetstream-bridge",
