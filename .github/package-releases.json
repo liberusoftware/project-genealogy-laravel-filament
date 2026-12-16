@@ -377,11 +377,11 @@
   },
   "liberusoftware/module-genealogy-media-filament": {
     "path": "modules/genealogy-media-filament",
-    "reference": "245256aa7ac8964875fb1bfb5a6ee11d4c7ac5e9",
+    "reference": "748da951411dd3124c98e16b2481363471b68369",
     "repository": "https://github.com/liberusoftware/module-genealogy-media-filament",
-    "source_signature": "aa2f749621fdc23c8ee9d69cd6c37312952590b4fd018ccc7eeac41e3307301c",
-    "source_tree": "b0c246e7722b76420356e6ddc870309e6af3ad84",
-    "version": "1.1.2"
+    "source_signature": "f198223fd7a94f9da065d59719410187ae7d5ad80e20e717f0cb052d3d01cc5e",
+    "source_tree": "15689acb99ef98eea7eed35364f97c8d057e99ec",
+    "version": "1.1.3"
   },
   "liberusoftware/module-genealogy-media-livewire": {
     "path": "modules/genealogy-media-livewire",
@@ -473,11 +473,11 @@
   },
   "liberusoftware/module-genealogy-relationships-filament": {
     "path": "modules/genealogy-relationships-filament",
-    "reference": "3c5fb01c4da2e9250dd00314f47f843493dde306",
+    "reference": "dd6e27943e6e5777e445f714742b57265d8a1ee6",
     "repository": "https://github.com/liberusoftware/module-genealogy-relationships-filament",
-    "source_signature": "fc7be77a0be3af4a9b5f64cb6db5391ff3a84c629aec3c59079e66a441e19b32",
-    "source_tree": "3dca9d2e5f7d0cc509f8c3d8040aa288cd02ebe4",
-    "version": "1.1.2"
+    "source_signature": "1693e71896195a3d9ccb47a2465fb2e6f30211ab334f8fa21fefd9fbb75c437c",
+    "source_tree": "1a0df17759d0f2d9aa278a08a60fea70ad127376",
+    "version": "1.1.3"
   },
   "liberusoftware/module-genealogy-relationships-livewire": {
     "path": "modules/genealogy-relationships-livewire",
@@ -569,11 +569,11 @@
   },
   "liberusoftware/module-genealogy-timeline-filament": {
     "path": "modules/genealogy-timeline-filament",
-    "reference": "23e973161b6c00dc15c96318b97c34e8618c8e17",
+    "reference": "ecc05570b2f5774f42304ee8aaa55221ba3879fe",
     "repository": "https://github.com/liberusoftware/module-genealogy-timeline-filament",
-    "source_signature": "3cd281681750f61ea4dfcb3e64f54885a3ba89bbcbe2233b7d32f11a28fcb3cd",
-    "source_tree": "7c2b2e0374e29fd4533d27f5c1f5718121127d90",
-    "version": "1.1.2"
+    "source_signature": "fc567cfce8728149a8225fd8525346a9d1edc8f0f8f602a02fc4a8d51bc80e42",
+    "source_tree": "8f46c70fb98b2f5fc2336c3a6c04c5fe6f5360a4",
+    "version": "1.1.3"
   },
   "liberusoftware/module-genealogy-timeline-livewire": {
     "path": "modules/genealogy-timeline-livewire",
