@@ -225,9 +225,9 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "homepage": "https://github.com/liberusoftware/project-genealogy-laravel-filament",
+    "homepage": "https://github.com/liberusoftware/project-genealogy-laravel-php-filament",
     "support": {
-        "issues": "https://github.com/liberusoftware/project-genealogy-laravel-filament/issues",
-        "source": "https://github.com/liberusoftware/project-genealogy-laravel-filament"
+        "issues": "https://github.com/liberusoftware/project-genealogy-laravel-php-filament/issues",
+        "source": "https://github.com/liberusoftware/project-genealogy-laravel-php-filament"
     }
 }

@@ -4,7 +4,7 @@
 
 [![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)](https://www.php.net/) [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/) [![Filament](https://img.shields.io/badge/Filament-5-FDAE4B)](https://filamentphp.com/) [![Livewire](https://img.shields.io/badge/Livewire-4-FB70A9)](https://livewire.laravel.com/)
 
-[![Tests](https://github.com/liberusoftware/project-genealogy-laravel-filament/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/liberusoftware/project-genealogy-laravel-filament/actions/workflows/tests.yml) [![Install](https://github.com/liberusoftware/project-genealogy-laravel-filament/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/liberusoftware/project-genealogy-laravel-filament/actions/workflows/install.yml) [![Latest release](https://img.shields.io/github/v/release/liberusoftware/project-genealogy-laravel-filament?sort=semver)](https://github.com/liberusoftware/project-genealogy-laravel-filament/releases/latest) [![Codecov](https://codecov.io/gh/liberusoftware/project-genealogy-laravel-filament/branch/main/graph/badge.svg)](https://codecov.io/gh/liberusoftware/project-genealogy-laravel-filament) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
+[![Tests](https://github.com/liberusoftware/project-genealogy-laravel-php-filament/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/liberusoftware/project-genealogy-laravel-php-filament/actions/workflows/tests.yml) [![Install](https://github.com/liberusoftware/project-genealogy-laravel-php-filament/actions/workflows/install.yml/badge.svg?branch=main)](https://github.com/liberusoftware/project-genealogy-laravel-php-filament/actions/workflows/install.yml) [![Latest release](https://img.shields.io/github/v/release/liberusoftware/project-genealogy-laravel-php-filament?sort=semver)](https://github.com/liberusoftware/project-genealogy-laravel-php-filament/releases/latest) [![Codecov](https://codecov.io/gh/liberusoftware/project-genealogy-laravel-php-filament/branch/main/graph/badge.svg)](https://codecov.io/gh/liberusoftware/project-genealogy-laravel-php-filament) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
 
 Liberu Genealogy helps individuals, families, and research groups turn scattered records into a connected family history. Create family trees, document people and relationships, attach evidence, explore timelines and places, import existing data, and collaborate in a privacy-aware workspace.
 
@@ -34,7 +34,7 @@ Liberu Genealogy helps individuals, families, and research groups turn scattered
 ## Quick start
 
 ```bash
-git clone https://github.com/liberusoftware/project-genealogy-laravel-filament.git
+git clone https://github.com/liberusoftware/project-genealogy-laravel-php-filament.git
 cd genealogy-laravel
 composer install
 cp .env.example .env
@@ -167,21 +167,21 @@ This repository hosts **Genealogy with Laravel and Filament**. Family trees, res
 
 | Project | Scope |
 | --- | --- |
-| [Boilerplate](https://github.com/liberusoftware/project-boilerplate-laravel-filament) | Shared application foundation and module composition |
-| [Accounting ERP](https://github.com/liberusoftware/project-accounting-erp-laravel-filament) | Ledgers, tax, reporting and finance workflows |
-| [Automation](https://github.com/liberusoftware/project-automation-laravel-filament) | AI gateways, approvals, rules and integrations |
-| [Billing](https://github.com/liberusoftware/project-billing-laravel-filament) | Subscriptions, pricing, payments and provisioning |
-| [Browser Game](https://github.com/liberusoftware/project-browser-game-laravel-filament) | Game worlds, players and community workflows |
-| [CMS](https://github.com/liberusoftware/project-cms-laravel-filament) | Content authoring, publishing and delivery |
-| [Control Panel](https://github.com/liberusoftware/project-control-panel-laravel-filament) | Infrastructure and hosting operations |
-| [CRM](https://github.com/liberusoftware/project-crm-laravel-filament) | Relationships, sales pipelines and customer service |
-| [Ecommerce](https://github.com/liberusoftware/project-ecommerce-laravel-filament) | Catalogs, checkout, orders and fulfillment |
-| [Enterprise SAP](https://github.com/liberusoftware/project-enterprise-sap-laravel-filament) | Enterprise workspace and cross-product orchestration |
-| [Liberu Platform](https://github.com/liberusoftware/project-liberu-official-laravel-filament) | Official sites, staff applications and platform composition |
-| [Maintenance](https://github.com/liberusoftware/project-maintenance-laravel-filament) | Assets, work orders, schedules and field operations |
-| [Music DAW](https://github.com/liberusoftware/project-music-daw-laravel-filament) | Composition, recording, sequencing and audio production |
-| [Real Estate](https://github.com/liberusoftware/project-real-estate-laravel-filament) | Listings, sales, lettings and agency operations |
-| [Social Network](https://github.com/liberusoftware/project-social-network-laravel-filament) | Profiles, feeds, communities and moderation |
+| [Boilerplate](https://github.com/liberusoftware/project-boilerplate-laravel-php-filament) | Shared application foundation and module composition |
+| [Accounting ERP](https://github.com/liberusoftware/project-accounting-erp-laravel-php-filament) | Ledgers, tax, reporting and finance workflows |
+| [Automation](https://github.com/liberusoftware/project-automation-laravel-php-filament) | AI gateways, approvals, rules and integrations |
+| [Billing](https://github.com/liberusoftware/project-billing-laravel-php-filament) | Subscriptions, pricing, payments and provisioning |
+| [Browser Game](https://github.com/liberusoftware/project-browser-game-laravel-php-filament) | Game worlds, players and community workflows |
+| [CMS](https://github.com/liberusoftware/project-cms-laravel-php-filament) | Content authoring, publishing and delivery |
+| [Control Panel](https://github.com/liberusoftware/project-control-panel-laravel-php-filament) | Infrastructure and hosting operations |
+| [CRM](https://github.com/liberusoftware/project-crm-laravel-php-filament) | Relationships, sales pipelines and customer service |
+| [Ecommerce](https://github.com/liberusoftware/project-ecommerce-laravel-php-filament) | Catalogs, checkout, orders and fulfillment |
+| [Enterprise SAP](https://github.com/liberusoftware/project-enterprise-sap-laravel-php-filament) | Enterprise workspace and cross-product orchestration |
+| [Liberu Platform](https://github.com/liberusoftware/project-liberu-official-laravel-php-filament) | Official sites, staff applications and platform composition |
+| [Maintenance](https://github.com/liberusoftware/project-maintenance-laravel-php-filament) | Assets, work orders, schedules and field operations |
+| [Music DAW](https://github.com/liberusoftware/project-music-daw-laravel-php-filament) | Composition, recording, sequencing and audio production |
+| [Real Estate](https://github.com/liberusoftware/project-real-estate-laravel-php-filament) | Listings, sales, lettings and agency operations |
+| [Social Network](https://github.com/liberusoftware/project-social-network-laravel-php-filament) | Profiles, feeds, communities and moderation |
 
 ### Other presentations for Genealogy
 
