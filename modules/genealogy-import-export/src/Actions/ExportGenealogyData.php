@@ -32,7 +32,12 @@ final class ExportGenealogyData
 
         app(TeamContext::class)->require();
 
-        $people = Person::query()->with(['names', 'lifeEvents'])->latest()->get();
+        $relations = ['names', 'lifeEvents'];
+        if (class_exists(\Liberu\Genealogy\Places\Models\Place::class)) {
+            $relations[] = 'lifeEvents.placeRecord.defaultName';
+            $relations[] = 'lifeEvents.placeRecord.parent';
+        }
+        $people = Person::query()->with($relations)->latest()->get();
         $relationships = Relationship::query()->whereIn('type', ['parent', 'partner'])->latest()->get();
         $transfer = $this->create->execute([
             'name' => trim($name) !== '' ? $name : 'Genealogy export',

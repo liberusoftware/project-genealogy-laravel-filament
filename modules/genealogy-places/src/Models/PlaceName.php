@@ -18,11 +18,11 @@ final class PlaceName extends Model
 
     protected $table = 'genealogy_place_names';
 
-    protected $fillable = ['team_id', 'place_id', 'name', 'type', 'locale', 'valid_from', 'valid_to', 'metadata'];
+    protected $fillable = ['team_id', 'place_id', 'name', 'jurisdiction', 'type', 'locale', 'valid_from', 'valid_to', 'is_default', 'metadata'];
 
     protected function casts(): array
     {
-        return ['valid_from' => 'date', 'valid_to' => 'date', 'metadata' => 'array'];
+        return ['valid_from' => 'date', 'valid_to' => 'date', 'is_default' => 'boolean', 'metadata' => 'array'];
     }
 
     public function place(): BelongsTo

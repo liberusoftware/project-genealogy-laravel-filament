@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Liberu\Genealogy\GenealogyCore\Concerns\BelongsToTeam;
 
@@ -21,7 +22,16 @@ final class Place extends Model
 
     protected $table = 'genealogy_places';
 
-    protected $fillable = ['team_id', 'name', 'parent_id', 'historical_names', 'latitude', 'longitude', 'jurisdiction', 'is_current', 'status', 'metadata'];
+    protected $fillable = ['team_id', 'name', 'parent_id', 'place_type_id', 'historical_names', 'latitude', 'longitude', 'jurisdiction', 'is_current', 'status', 'metadata'];
+
+    protected static function booted(): void
+    {
+        static::deleting(function (self $place): void {
+            if ($place->getConnection()->getSchemaBuilder()->hasColumn($place->getTable(), 'parent_id')) {
+                self::query()->where('parent_id', $place->getKey())->update(['parent_id' => null]);
+            }
+        });
+    }
 
     protected function casts(): array
     {
@@ -41,6 +51,42 @@ final class Place extends Model
     public function names(): HasMany
     {
         return $this->hasMany(PlaceName::class);
+    }
+
+    public function defaultName(): HasOne
+    {
+        return $this->hasOne(PlaceName::class)->where('is_default', true);
+    }
+
+    public function type(): BelongsTo
+    {
+        return $this->belongsTo(PlaceType::class, 'place_type_id');
+    }
+
+    public function hierarchyString(): string
+    {
+        $parts = [];
+        $visited = [];
+        $current = $this;
+
+        while ($current !== null) {
+            $key = (string) $current->getKey();
+            if ($key !== '' && isset($visited[$key])) {
+                break;
+            }
+            if ($key !== '') {
+                $visited[$key] = true;
+            }
+
+            $label = $current->defaultName?->name ?? $current->name;
+            if (is_string($label) && trim($label) !== '') {
+                $parts[] = trim($label);
+            }
+
+            $current = $current->parent;
+        }
+
+        return implode(', ', $parts);
     }
 
     public function hasCoordinates(): bool

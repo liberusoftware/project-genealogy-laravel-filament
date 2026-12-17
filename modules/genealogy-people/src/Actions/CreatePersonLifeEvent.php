@@ -14,7 +14,7 @@ final class CreatePersonLifeEvent
 {
     public function execute(array $attributes): PersonLifeEvent
     {
-        $values = Arr::only($attributes, ['person_id', 'type', 'date', 'place', 'description', 'metadata']);
+        $values = Arr::only($attributes, ['person_id', 'type', 'date', 'place', 'place_id', 'description', 'metadata']);
         if (trim((string) ($values['type'] ?? '')) === '') {
             throw new InvalidArgumentException('A life event requires a person and type.');
         }

@@ -7,10 +7,12 @@ use Liberu\Foundation\Organizations\Models\Team;
 use Liberu\Genealogy\GenealogyCore\TeamContext;
 use Liberu\Genealogy\Places\Actions\CreatePlace;
 use Liberu\Genealogy\Places\Actions\CreatePlaceName;
+use Liberu\Genealogy\Places\Actions\DeletePlace;
 use Liberu\Genealogy\Places\Actions\DeletePlaceName;
 use Liberu\Genealogy\Places\Actions\UpdatePlace;
 use Liberu\Genealogy\Places\Actions\UpdatePlaceName;
 use Liberu\Genealogy\Places\Events\PlaceCreated;
+use Liberu\Genealogy\Places\Models\PlaceType;
 use Liberu\Genealogy\Places\Queries\PlaceHierarchy;
 use Livewire\Livewire;
 
@@ -172,4 +174,44 @@ it('retains disconnected place components in hierarchy projections', function ()
     expect(collect($hierarchy)->pluck('id'))
         ->toContain((string) $first->id)
         ->toContain((string) $second->id);
+});
+
+it('supports place types, default names, and comma-separated hierarchy strings', function (): void {
+    $team = Team::factory()->create(['user_id' => User::factory()->create()->id]);
+    app(TeamContext::class)->set($team->id);
+
+    $countryType = PlaceType::query()->create(['name' => 'Country']);
+    $stateType = PlaceType::query()->create(['name' => 'State']);
+    $cityType = PlaceType::query()->create(['name' => 'City']);
+
+    $country = (new CreatePlace())->execute(['name' => 'United States', 'place_type_id' => $countryType->id]);
+    (new CreatePlaceName())->execute(['place_id' => $country->id, 'name' => 'USA', 'is_default' => true]);
+
+    $state = (new CreatePlace())->execute(['name' => 'CA', 'parent_id' => $country->id, 'place_type_id' => $stateType->id]);
+    (new CreatePlaceName())->execute(['place_id' => $state->id, 'name' => 'California', 'is_default' => true]);
+
+    $city = (new CreatePlace())->execute(['name' => 'LA', 'parent_id' => $state->id, 'place_type_id' => $cityType->id]);
+    (new CreatePlaceName())->execute(['place_id' => $city->id, 'name' => 'Los Angeles', 'is_default' => true, 'jurisdiction' => 'Los Angeles County']);
+
+    expect($city->type->is($cityType))->toBeTrue()
+        ->and($country->children->contains($state))->toBeTrue()
+        ->and($city->defaultName->name)->toBe('Los Angeles')
+        ->and($city->defaultName->jurisdiction)->toBe('Los Angeles County')
+        ->and($city->hierarchyString())->toBe('Los Angeles, California, USA');
+});
+
+it('sets parent_id on child places to null when a parent place is deleted', function (): void {
+    $team = Team::factory()->create(['user_id' => User::factory()->create()->id]);
+    app(TeamContext::class)->set($team->id);
+
+    $parent = (new CreatePlace())->execute(['name' => 'USA']);
+    $child1 = (new CreatePlace())->execute(['name' => 'California', 'parent_id' => $parent->id]);
+    $child2 = (new CreatePlace())->execute(['name' => 'Texas', 'parent_id' => $parent->id]);
+
+    expect($parent->children)->toHaveCount(2);
+
+    (new DeletePlace())->execute($parent);
+
+    expect($child1->refresh()->parent_id)->toBeNull()
+        ->and($child2->refresh()->parent_id)->toBeNull();
 });

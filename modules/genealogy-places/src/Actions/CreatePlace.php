@@ -9,12 +9,13 @@ use InvalidArgumentException;
 use Liberu\Genealogy\GenealogyCore\TeamContext;
 use Liberu\Genealogy\Places\Events\PlaceCreated;
 use Liberu\Genealogy\Places\Models\Place;
+use Liberu\Genealogy\Places\Models\PlaceType;
 
 final class CreatePlace
 {
     public function execute(array $attributes): Place
     {
-        $values = Arr::only($attributes, ['name', 'parent_id', 'historical_names', 'latitude', 'longitude', 'jurisdiction', 'is_current', 'status', 'metadata']);
+        $values = Arr::only($attributes, ['name', 'parent_id', 'place_type_id', 'historical_names', 'latitude', 'longitude', 'jurisdiction', 'is_current', 'status', 'metadata']);
         $this->validate($values);
         $values['name'] = trim((string) $values['name']);
 
@@ -51,6 +52,9 @@ final class CreatePlace
 
         if (($values['parent_id'] ?? null) !== null && ! Place::query()->whereKey($values['parent_id'])->exists()) {
             throw new InvalidArgumentException('The parent place must belong to the active team.');
+        }
+        if (($values['place_type_id'] ?? null) !== null && ! PlaceType::query()->whereKey($values['place_type_id'])->exists()) {
+            throw new InvalidArgumentException('The selected place type does not exist.');
         }
         if (($values['latitude'] ?? null) !== null && ((float) $values['latitude'] < -90 || (float) $values['latitude'] > 90)) {
             throw new InvalidArgumentException('Latitude must be between -90 and 90.');

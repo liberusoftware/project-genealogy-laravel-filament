@@ -49,6 +49,7 @@ final class PlaceController
         $record = $create->execute($request->validate([
             'name' => ['required', 'string', 'max:255'],
             'parent_id' => ['nullable', 'uuid'],
+            'place_type_id' => ['nullable', 'uuid'],
             'historical_names' => ['nullable', 'array'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
@@ -71,6 +72,7 @@ final class PlaceController
         $place = $update->execute($record, $request->validate([
             'name' => ['sometimes', 'string', 'max:255'],
             'parent_id' => ['sometimes', 'nullable', 'uuid'],
+            'place_type_id' => ['sometimes', 'nullable', 'uuid'],
             'historical_names' => ['nullable', 'array'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
@@ -102,10 +104,12 @@ final class PlaceController
         $this->place($record);
         $name = $create->execute(array_merge($request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'jurisdiction' => ['nullable', 'string', 'max:255'],
             'type' => ['sometimes', 'string', 'max:64'],
             'locale' => ['nullable', 'string', 'max:12'],
             'valid_from' => ['nullable', 'date'],
             'valid_to' => ['nullable', 'date', 'after_or_equal:valid_from'],
+            'is_default' => ['sometimes', 'boolean'],
             'metadata' => ['nullable', 'array'],
         ]), ['place_id' => $record]));
 
@@ -118,10 +122,12 @@ final class PlaceController
         $placeName = $this->name($record, $name);
         $placeName = $update->execute($placeName, $request->validate([
             'name' => ['sometimes', 'string', 'max:255'],
+            'jurisdiction' => ['nullable', 'string', 'max:255'],
             'type' => ['sometimes', 'string', 'max:64'],
             'locale' => ['nullable', 'string', 'max:12'],
             'valid_from' => ['nullable', 'date'],
             'valid_to' => ['nullable', 'date', 'after_or_equal:valid_from'],
+            'is_default' => ['sometimes', 'boolean'],
             'metadata' => ['nullable', 'array'],
         ]));
 
@@ -149,9 +155,9 @@ final class PlaceController
     private function nameResource(PlaceName $name): array
     {
         return ['id' => $name->getKey(), 'type' => 'genealogy-place-name', 'attributes' => [
-            'place_id' => $name->place_id, 'name' => $name->name, 'type' => $name->type,
+            'place_id' => $name->place_id, 'name' => $name->name, 'jurisdiction' => $name->jurisdiction, 'type' => $name->type,
             'locale' => $name->locale, 'valid_from' => $name->valid_from?->toDateString(),
-            'valid_to' => $name->valid_to?->toDateString(), 'metadata' => $name->metadata,
+            'valid_to' => $name->valid_to?->toDateString(), 'is_default' => (bool) $name->is_default, 'metadata' => $name->metadata,
         ]];
     }
 
@@ -161,6 +167,7 @@ final class PlaceController
         return ['id' => $place->getKey(), 'type' => 'genealogy-place', 'attributes' => [
             'name' => $place->name,
             'parent_id' => $place->parent_id,
+            'place_type_id' => $place->place_type_id,
             'historical_names' => $place->historical_names,
             'latitude' => $place->latitude,
             'longitude' => $place->longitude,

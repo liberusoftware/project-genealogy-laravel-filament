@@ -7,6 +7,8 @@ namespace Liberu\Genealogy\ImportExport\Exporters;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Liberu\Genealogy\People\Models\Person;
+use Liberu\Genealogy\People\Models\PersonLifeEvent;
+use Liberu\Genealogy\Places\Models\Place;
 use Liberu\Genealogy\Relationships\Models\Relationship;
 
 final class GedcomExporter
@@ -20,6 +22,7 @@ final class GedcomExporter
 
         $relationships ??= Relationship::query()->whereIn('type', ['parent', 'partner'])->get();
         $peopleById = $people->keyBy(fn (Person $person): string => (string) $person->getKey());
+        $placeCache = [];
         $lines = ['0 HEAD', '1 SOUR Genealogy', '1 GEDC', '2 VERS '.$version];
         if ($version === '5.5.1') {
             $lines[] = '1 CHAR UTF-8';
@@ -37,30 +40,48 @@ final class GedcomExporter
             if ($sex !== '') {
                 $lines[] = '1 SEX '.$sex;
             }
-            if ($person->birth_date) {
+
+            $lifeEvents = $person->lifeEvents;
+            $hasBirthEvent = $lifeEvents->contains(fn (PersonLifeEvent $event): bool => $this->eventTag($event->type) === 'BIRT');
+            $hasDeathEvent = $lifeEvents->contains(fn (PersonLifeEvent $event): bool => $this->eventTag($event->type) === 'DEAT');
+
+            if (! $hasBirthEvent && ($person->birth_date || $person->birth_place)) {
                 $lines[] = '1 BIRT';
-                $lines[] = '2 DATE '.$person->birth_date->format('d M Y');
+                if ($person->birth_date) {
+                    $lines[] = '2 DATE '.$person->birth_date->format('d M Y');
+                }
+                if ($person->birth_place) {
+                    $lines[] = '2 PLAC '.$person->birth_place;
+                }
             }
-            if ($person->death_date) {
+            if (! $hasDeathEvent && ($person->death_date || $person->death_place)) {
                 $lines[] = '1 DEAT';
-                $lines[] = '2 DATE '.$person->death_date->format('d M Y');
+                if ($person->death_date) {
+                    $lines[] = '2 DATE '.$person->death_date->format('d M Y');
+                }
+                if ($person->death_place) {
+                    $lines[] = '2 PLAC '.$person->death_place;
+                }
             }
-            foreach ($person->lifeEvents as $lifeEvent) {
-                if (in_array($lifeEvent->type, ['birth', 'death'], true)) {
+            foreach ($lifeEvents as $lifeEvent) {
+                $tag = $this->eventTag($lifeEvent->type);
+                if ($tag === '') {
                     continue;
                 }
-                $tag = match ($lifeEvent->type) {
-                    'burial' => 'BURI',
-                    'cremation' => 'CREM',
-                    'marriage' => 'MARR',
-                    default => strtoupper((string) $lifeEvent->type),
-                };
                 $lines[] = '1 '.$tag;
-                if ($lifeEvent->date) {
-                    $lines[] = '2 DATE '.$lifeEvent->date->format('d M Y');
+                $eventDate = $lifeEvent->date
+                    ?? ($tag === 'BIRT' ? $person->birth_date : ($tag === 'DEAT' ? $person->death_date : null));
+                if ($eventDate) {
+                    $lines[] = '2 DATE '.$eventDate->format('d M Y');
                 }
-                if ($lifeEvent->place) {
-                    $lines[] = '2 PLAC '.$lifeEvent->place;
+                $fallbackPlace = $lifeEvent->place
+                    ?? ($tag === 'BIRT' ? $person->birth_place : ($tag === 'DEAT' ? $person->death_place : null));
+                $loadedPlace = $lifeEvent->relationLoaded('placeRecord') && $lifeEvent->placeRecord instanceof Place
+                    ? $lifeEvent->placeRecord
+                    : null;
+                $placeString = $this->resolvePlaceString($lifeEvent->place_id, $fallbackPlace, $loadedPlace, $placeCache);
+                if ($placeString !== '') {
+                    $lines[] = '2 PLAC '.$placeString;
                 }
                 if ($lifeEvent->description) {
                     $lines[] = '2 NOTE '.$lifeEvent->description;
@@ -103,8 +124,14 @@ final class GedcomExporter
                 if (($event['date'] ?? null) !== null) {
                     $lines[] = '2 DATE '.$event['date'];
                 }
-                if (($event['place'] ?? null) !== null) {
-                    $lines[] = '2 PLAC '.$event['place'];
+                $placeString = $this->resolvePlaceString(
+                    isset($event['place_id']) ? (string) $event['place_id'] : null,
+                    isset($event['place']) ? (string) $event['place'] : null,
+                    null,
+                    $placeCache,
+                );
+                if ($placeString !== '') {
+                    $lines[] = '2 PLAC '.$placeString;
                 }
                 if (($event['description'] ?? null) !== null) {
                     $lines[] = '2 NOTE '.$event['description'];
@@ -187,5 +214,89 @@ final class GedcomExporter
             'U' => 'U',
             default => '',
         };
+    }
+
+    private function eventTag(?string $type): string
+    {
+        $raw = trim((string) $type);
+        if ($raw === '') {
+            return '';
+        }
+
+        $lastSlash = strrpos($raw, '\\');
+        if ($lastSlash !== false) {
+            $raw = substr($raw, $lastSlash + 1);
+        }
+
+        return match (strtolower($raw)) {
+            'birth' => 'BIRT',
+            'death' => 'DEAT',
+            'burial' => 'BURI',
+            'cremation' => 'CREM',
+            'marriage' => 'MARR',
+            default => strtoupper($raw),
+        };
+    }
+
+    /** @param array<string, ?Place> $placeCache */
+    private function resolvePlaceString(?string $placeId, ?string $fallbackPlace, ?Place $loadedPlace, array &$placeCache): string
+    {
+        $place = $loadedPlace;
+
+        if ($place === null && $placeId !== null && $placeId !== '' && class_exists(Place::class)) {
+            if (! array_key_exists($placeId, $placeCache)) {
+                $placeCache[$placeId] = Place::query()->with(['defaultName', 'parent'])->find($placeId);
+            }
+            $place = $placeCache[$placeId];
+        }
+
+        if ($place instanceof Place) {
+            $hierarchy = $this->buildPlaceHierarchyString($place, $placeCache);
+            if ($hierarchy !== '') {
+                return $hierarchy;
+            }
+        }
+
+        return trim((string) ($fallbackPlace ?? ''));
+    }
+
+    /** @param array<string, ?Place> $placeCache */
+    private function buildPlaceHierarchyString(Place $place, array &$placeCache): string
+    {
+        $parts = [];
+        $visited = [];
+        $current = $place;
+
+        while ($current !== null) {
+            $key = (string) $current->getKey();
+            if ($key !== '' && isset($visited[$key])) {
+                break;
+            }
+            if ($key !== '') {
+                $visited[$key] = true;
+                $placeCache[$key] = $current;
+            }
+
+            $label = $current->defaultName?->name ?? $current->name;
+            if (is_string($label) && trim($label) !== '') {
+                $parts[] = trim($label);
+            }
+
+            if ($current->parent_id === null || $current->parent_id === '') {
+                break;
+            }
+
+            $parentId = (string) $current->parent_id;
+            if ($current->relationLoaded('parent')) {
+                $current = $current->parent;
+            } elseif (array_key_exists($parentId, $placeCache)) {
+                $current = $placeCache[$parentId];
+            } else {
+                $current = Place::query()->with('defaultName')->find($parentId);
+                $placeCache[$parentId] = $current;
+            }
+        }
+
+        return implode(', ', $parts);
     }
 }

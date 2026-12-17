@@ -18,7 +18,10 @@ use Liberu\Genealogy\ImportExport\Livewire\DataTransferImport;
 use Liberu\Genealogy\ImportExport\Livewire\DataTransferList;
 use Liberu\Genealogy\ImportExport\Models\DataTransfer;
 use Liberu\Genealogy\People\Actions\CreatePerson;
+use Liberu\Genealogy\People\Actions\CreatePersonLifeEvent;
 use Liberu\Genealogy\People\Models\Person;
+use Liberu\Genealogy\Places\Actions\CreatePlace;
+use Liberu\Genealogy\Places\Actions\CreatePlaceName;
 use Liberu\Genealogy\Relationships\Actions\CreateRelationship;
 use Liberu\Genealogy\Relationships\Models\Relationship;
 use Livewire\Livewire;
@@ -313,4 +316,62 @@ it('protects and validates import-export Livewire boundaries', function (): void
     expect(fn () => (new DataTransferList())->render())->toThrow(HttpException::class)
         ->and(fn () => (new DataTransferImport())->render())->toThrow(HttpException::class)
         ->and(fn () => (new DataTransferExport())->render())->toThrow(HttpException::class);
+});
+
+it('exports hierarchical place names for person and family events in GEDCOM 5.5.1 and 7.0', function (): void {
+    $user = User::factory()->create();
+    $team = Team::factory()->create(['user_id' => $user->id]);
+    app(TeamContext::class)->set($team->id);
+
+    $country = (new CreatePlace())->execute(['name' => 'United States']);
+    (new CreatePlaceName())->execute(['place_id' => $country->id, 'name' => 'USA', 'is_default' => true]);
+
+    $state = (new CreatePlace())->execute(['name' => 'CA', 'parent_id' => $country->id]);
+    (new CreatePlaceName())->execute(['place_id' => $state->id, 'name' => 'California', 'is_default' => true]);
+
+    $city = (new CreatePlace())->execute(['name' => 'LA', 'parent_id' => $state->id]);
+    (new CreatePlaceName())->execute(['place_id' => $city->id, 'name' => 'Los Angeles', 'is_default' => true]);
+
+    $person = (new CreatePerson())->execute(['given_name' => 'Jane', 'family_name' => 'Doe', 'sex' => 'F']);
+    $partner = (new CreatePerson())->execute(['given_name' => 'John', 'family_name' => 'Doe', 'sex' => 'M']);
+
+    (new CreatePersonLifeEvent())->execute([
+        'person_id' => $person->id,
+        'type' => 'BIRT',
+        'date' => '1990-01-01',
+        'place_id' => $city->id,
+    ]);
+
+    (new CreateRelationship())->execute([
+        'person_id' => $partner->id,
+        'related_person_id' => $person->id,
+        'type' => 'partner',
+        'metadata' => [
+            'family_events' => [
+                ['type' => 'marriage', 'date' => '15 JUN 2015', 'place_id' => $city->id, 'description' => null],
+            ],
+        ],
+    ]);
+
+    $people = Person::query()->with(['names', 'lifeEvents.placeRecord.defaultName', 'lifeEvents.placeRecord.parent'])->get();
+    $relationships = Relationship::query()->get();
+
+    $gedcom551 = app(GedcomExporter::class)->export($people, $relationships, '5.5.1');
+    $gedcom70 = app(GedcomExporter::class)->export($people, $relationships, '7.0');
+
+    $expectedPersonEvent = implode("\n", [
+        '1 BIRT',
+        '2 DATE 01 Jan 1990',
+        '2 PLAC Los Angeles, California, USA',
+    ]);
+    $expectedFamilyEvent = implode("\n", [
+        '1 MARR',
+        '2 DATE 15 JUN 2015',
+        '2 PLAC Los Angeles, California, USA',
+    ]);
+
+    expect($gedcom551)->toContain($expectedPersonEvent)
+        ->toContain($expectedFamilyEvent)
+        ->and($gedcom70)->toContain($expectedPersonEvent)
+        ->toContain($expectedFamilyEvent);
 });

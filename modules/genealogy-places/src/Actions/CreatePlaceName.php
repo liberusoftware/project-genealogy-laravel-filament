@@ -15,7 +15,7 @@ final class CreatePlaceName
 {
     public function execute(array $attributes): PlaceName
     {
-        $values = Arr::only($attributes, ['place_id', 'name', 'type', 'locale', 'valid_from', 'valid_to', 'metadata']);
+        $values = Arr::only($attributes, ['place_id', 'name', 'jurisdiction', 'type', 'locale', 'valid_from', 'valid_to', 'is_default', 'metadata']);
         $this->validate($values);
         $values['name'] = trim((string) $values['name']);
 

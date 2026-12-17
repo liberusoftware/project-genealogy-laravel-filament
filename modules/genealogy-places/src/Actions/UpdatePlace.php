@@ -18,7 +18,7 @@ final class UpdatePlace
         if ((string) $place->team_id !== app(TeamContext::class)->require()) {
             throw new InvalidArgumentException('The place must belong to the active team.');
         }
-        $values = Arr::only($attributes, ['name', 'parent_id', 'historical_names', 'latitude', 'longitude', 'jurisdiction', 'is_current', 'status', 'metadata']);
+        $values = Arr::only($attributes, ['name', 'parent_id', 'place_type_id', 'historical_names', 'latitude', 'longitude', 'jurisdiction', 'is_current', 'status', 'metadata']);
         if (array_key_exists('name', $values)) {
             $values['name'] = trim((string) $values['name']);
         }
